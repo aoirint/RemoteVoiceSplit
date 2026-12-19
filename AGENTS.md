@@ -11,8 +11,7 @@
   license, and cooldown; preserve owned outputs before rebuilding the ledger.
   Commit the manifest, lockfile, notices, and generated files together.
 - If a maintainer waives the seven-day wait for a direct `aoirint/skills`
-  commit, record the exact SHA and exception once under
-  [Third-Party Notices](THIRD_PARTY_NOTICES.md#aoirintskills).
+  commit, record the exception once immediately above the pinned ref in `apm.yml`.
   Review and enforce cooldown for its dependencies independently.
 
 ## Project rules

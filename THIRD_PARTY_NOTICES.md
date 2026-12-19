@@ -9,15 +9,11 @@ upstream license and notices continue to apply.
 - Source: [aoirint/skills](https://github.com/aoirint/skills), selected Skill
   directories under `.apm/skills/`
 - Pinned commit:
-  [`d7e4e238f6aa4f80b1be13194a0e291bc18aef0f`](https://github.com/aoirint/skills/tree/d7e4e238f6aa4f80b1be13194a0e291bc18aef0f)
+  [`91f76e10efe006b1fdfc7656fad36114d6ba85e8`](https://github.com/aoirint/skills/tree/91f76e10efe006b1fdfc7656fad36114d6ba85e8)
 - Deployed paths: selected directories under `.agents/skills/`, as recorded in
   `apm.lock.yaml`
 - License: MIT; see the
-  [upstream license](https://github.com/aoirint/skills/blob/d7e4e238f6aa4f80b1be13194a0e291bc18aef0f/LICENSE)
+  [upstream license](https://github.com/aoirint/skills/blob/91f76e10efe006b1fdfc7656fad36114d6ba85e8/LICENSE)
 - Copyright: Copyright (c) 2026 aoirint
 - Notice: the selected Skill directories contain no additional copyright or
   NOTICE files.
-- Cooldown: the maintainer waived the waiting period only for direct
-  `aoirint/skills` commit
-  `d7e4e238f6aa4f80b1be13194a0e291bc18aef0f` for this APM 0.35.0 Skill rollout. Dependencies remain subject to normal
-  review and cooldown requirements.

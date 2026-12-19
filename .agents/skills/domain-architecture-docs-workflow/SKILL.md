@@ -13,8 +13,8 @@ description: >-
 
 # Domain and Architecture Documentation Workflow
 
-Build a documentation system that lets each reader find the applicable truth,
-understand its evidence and scope, and update it when the software changes.
+Build a documentation system that lets each reader find the applicable technical facts,
+understand their evidence and scope, and update it when the software changes.
 
 ## Contents
 
@@ -84,23 +84,29 @@ docs/
 - `docs/operations/` owns repeatable development, test, migration, deployment, release, recovery,
   incident, and artifact-generation procedures.
 
-Classify visual material by responsibility and lifecycle, not by its medium. `domain/` and `architecture/` own the
-facts a diagram explains. Use an indexed `docs/release/` extension when a diagram, icon, screenshot, or package-renderer
-fallback is a shared release-facing asset: keep its editable source and focused authoring guide together there, while
-linking back to the document that owns its facts. `operations/` owns shared rendering, conversion, capture, and
-verification procedures that apply across more than one release asset. Keep runtime-package files in their
-package-owned location.
-
 Keep all four indexes even when a section has no detailed document yet. State that it currently has
 no entries and name the condition that would add one. This makes absence explicit instead of making
 readers guess whether documentation is missing.
 
-Extend the base map when a distinct audience or change lifecycle justifies it. Examples include
-`docs/user/`, `docs/api/`, `docs/security/`, `docs/decisions/`, `docs/release/`, or nested concern directories. Add
-each extension to `docs/README.md`, define its ownership against the three base sections, and avoid
-parallel categories that could canonically own the same fact. Existing repositories may retain
-clear equivalent names during a staged migration, but the final map must provide the required base
-paths unless repository instructions explicitly document an approved exception.
+Keep materials included in release packages under repository-level `assets/`.
+Keep copies of bundled third-party license texts in `assets/licenses/`, separate
+from the project's root `LICENSE`. Follow any layout the package host requires
+inside the built package.
+
+Use `domain/`, `architecture/`, `operations/`, and `guides/` as the default
+directories directly under `docs/`. Prefer placing new topics in their owning
+section. Add a top-level directory only if none of the defaults can own the
+material, and explain its boundary in `docs/README.md`. Add and index
+`guides/` when the repository has user guides.
+
+When applying this map to an existing repository, prefer moving legacy
+documents into their owning section. For example, move `docs/usage.md` to
+`docs/guides/` and update links and indexes.
+
+Start with a flat `docs/guides/`. Group guides by audience only when readers need
+different prerequisites or workflows; do not create empty categories. Name
+each guide file and title for the task it helps the reader complete. Split a
+guide when readers need to find its tasks separately.
 
 For diagram, icon, screenshot, or renderer-fallback work, read
 [visual documentation assets](references/visual-documentation-assets.md) before creating a directory or moving an
@@ -133,7 +139,7 @@ Use the required map rather than a file's current name:
 - Put facts about this software's own design choices and behavior in `architecture/`.
 - Put repeatable maintainer actions in `operations/`.
 - Keep user contracts, installation, configuration, examples, troubleshooting, and compatibility in
-  the root README or an indexed user-facing extension; link to technical detail instead of copying it.
+  the root README or `docs/guides/`; link to technical detail instead of copying it.
 - When deriving user guidance from a domain mechanic, keep exact predicates, thresholds, and
   implementation terms in the domain document. In the user-facing summary, lead with the
   player-visible outcome, name each independently relevant condition, and give only bounded
@@ -141,6 +147,9 @@ Use the required map rather than a file's current name:
   same change.
 - Keep contribution, review, security-reporting, and agent policy in their repository governance
   files; link to operations when a procedure is shared.
+- Do not link from `docs/` to `AGENTS.md`, Agent Skills, or other agent
+  instructions, except when documenting how to configure or maintain those
+  instructions.
 
 For a host-consent or authorization concern, keep the need to prevent unapproved client use,
 external protocol constraints, and credible technical options in `domain/`. Put the product's
@@ -154,9 +163,10 @@ concern document without a distinct question, but do retain each required sectio
 
 ### 3. Build indexes and concern documents
 
-Make indexes navigational rather than duplicative. State the section boundary and name the question
-answered by every child document. Ensure the root README exposes `docs/README.md`; do not rely on
-contributors discovering `docs/` by browsing the tree.
+Use `README.md` as the index in each directory under `docs/` that groups documents.
+Asset-only directories do not need one. State the section boundary and name the
+question each child document answers; keep the details in those documents.
+Link to `docs/README.md` from the root README.
 
 Split concern documents when they change independently. Good architecture concerns include models
 and invariants, workflows and lifecycles, component or integration boundaries, and consequential
@@ -222,7 +232,7 @@ requires an undocumented external fact, add or update the domain document first.
 defects and intended-but-unimplemented paths explicitly instead of presenting the desired design as
 current behavior.
 
-For `operations/` and any indexed concern directory that owns artifact generation, state
+For procedures in `operations/`, state
 prerequisites, inputs, exact commands or actions where precision matters, expected outputs,
 state-changing effects, rollback or recovery, verification, and the trigger for updating the
 procedure. For a derived visual asset, also identify the canonical editable source,
@@ -231,6 +241,11 @@ keep transient previews out of the documented deliverables. Keep an asset-specif
 the source when they change together; link it to a shared operation rather than duplicating that
 operation. Verify commands, paths, environment
 variables, CI jobs, package contents, and release targets against the repository.
+
+When readers look up a task to run it, use a heading or label that names the task. Put a complete
+example there, with any prerequisites, inputs, or working directory the reader needs. Keep
+dependent steps in order, and group related examples or options when readers compare them or
+consult them as a list.
 
 ### 5. Migrate without losing information
 
@@ -254,7 +269,8 @@ known external links or supported reader workflows depend on them.
 Run repository-configured Markdown, link, spelling, example, schema, build, or documentation-site
 checks. Inspect the documentation diff against implementation and configuration changes. Verify:
 
-- all required directories and indexes exist and their boundaries do not overlap;
+- required directories and indexes exist, ownership does not overlap, and any nondefault top-level
+  directory has a documented boundary;
 - the root README links the developer documentation entry point;
 - every maintained document is reachable through an index and answers one named question;
 - every technical fact has one canonical owner and an identifiable evidence source;
@@ -269,5 +285,4 @@ checks. Inspect the documentation diff against implementation and configuration 
 
 When reviewing rather than editing, report each finding with its location, violated ownership or
 evidence rule, reader impact, and smallest corrective action. State explicitly when no issue is
-found. On handoff, report the resulting map, checks performed, evidence gaps, and any extension or
-approved exception with its reason.
+found. On handoff, report the resulting map, checks performed, and evidence gaps.
