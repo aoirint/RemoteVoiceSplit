@@ -6,14 +6,14 @@
   `apm.yml` and `apm.lock.yaml` to `.agents/skills/`. Do not edit the
   generated directory. Change Skill sources in [aoirint/skills](https://github.com/aoirint/skills).
 - Keep this unpublished APM project at `version: 0.0.0` until its distribution
-  and versioning design is explicitly decided. Use APM CLI 0.35.0 for lock
-  operations.
+  and versioning design is explicitly decided.
 - Use `.agents/skills/apm-workflow/` for changes. Review the source, pin,
   license, and cooldown; preserve owned outputs before rebuilding the ledger.
   Commit the manifest, lockfile, notices, and generated files together.
 - If a maintainer waives the seven-day wait for a direct `aoirint/skills`
-  commit, record the exact SHA and exception in the pull request. Review and
-  enforce cooldown for its dependencies independently.
+  commit, record the exact SHA and exception once under
+  [Third-Party Notices](THIRD_PARTY_NOTICES.md#aoirintskills).
+  Review and enforce cooldown for its dependencies independently.
 
 ## Project rules
 

@@ -102,7 +102,7 @@ publication cooldown, runtime behavior, and content hash.
 
 ## Restore Agent Skills
 
-Use APM CLI 0.35.0:
+Use APM CLI 0.40.1:
 
 ```powershell
 apm install --frozen
