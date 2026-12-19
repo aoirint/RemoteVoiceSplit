@@ -11,6 +11,11 @@ restore and compile without a local Lethal Company installation.
 
 ## Reproduce the build
 
+For local prerelease builds, pass `-p:BepInExPluginVersion=0.0.0` as shown
+below. BepInEx 5 validates plugin metadata as `System.Version`, which does not
+accept SemVer prerelease suffixes. Keep the project `Version` as the release
+identity; do not add a persistent override to the project file.
+
 Run from the repository root:
 
 ```powershell
@@ -132,7 +137,7 @@ unrelated plugin output. The mod does not log the random pipe name.
 Use the deterministic harness for queues, protocol, ancestry, and lifecycle
 failures. Gameplay hook, audio ordering, OBS enumeration, endpoint, and
 recorded-track failures require the clean-profile checks in
-[release operations](release.md#pre-release-runtime-checks).
+[release operations](release.md#stable-release-runtime-checks).
 
 ## Documentation and workflow checks
 

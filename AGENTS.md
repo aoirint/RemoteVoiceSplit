@@ -2,112 +2,26 @@
 
 ## Agent Skills
 
-Repository-local Agent Skills are deployed to `.agents/skills/` by
-[APM](https://github.com/microsoft/apm). Do not edit that generated directory
-directly.
-
-## APM-managed Skills
-
-- `apm.yml` pins the selected public
-  [aoirint/skills](https://github.com/aoirint/skills); `apm.lock.yaml` records
-  their resolved commits and content hashes.
+- [APM](https://github.com/microsoft/apm) deploys the pinned Skills from
+  `apm.yml` and `apm.lock.yaml` to `.agents/skills/`. Do not edit the
+  generated directory. Change Skill sources in [aoirint/skills](https://github.com/aoirint/skills).
 - Keep this unpublished APM project at `version: 0.0.0` until its distribution
-  and versioning design is explicitly decided.
-- Use APM CLI 0.35.0 for lock operations.
-- A maintainer may explicitly waive the normal seven-day wait for a directly
-  selected current `aoirint/skills` commit. Record the waiver and exact full
-  commit SHA in the pull request.
-- That waiver applies only to the direct `aoirint/skills` commit selection. It
-  does not cover dependencies of `aoirint/skills`; review those dependencies
-  and enforce their cooldown independently.
-- To restore the committed Skill set, run `apm install --frozen` from the
-  repository root, then run `apm audit --ci`.
-- Make all Skill changes in the public
-  [aoirint/skills](https://github.com/aoirint/skills) repository. This
-  repository only selects, pins, and deploys those Skills.
-- To update a Skill dependency, review its source, commit pin, license, and
-  cooldown first. Update `apm.yml`, remove only the validated project lock,
-  regenerate it with APM 0.35.0, run `apm install` and review
-  the completed deployment ledger, then verify with `apm install --frozen` and
-  `apm audit --ci`. Preserve exact owned outputs before rebuilding the ledger.
-  Commit the manifest, lockfile, notices, and generated
-  `.agents/skills/` changes together.
+  and versioning design is explicitly decided. Use APM CLI 0.35.0 for lock
+  operations.
+- Use `.agents/skills/apm-workflow/` for changes. Review the source, pin,
+  license, and cooldown; preserve owned outputs before rebuilding the ledger.
+  Commit the manifest, lockfile, notices, and generated files together.
+- If a maintainer waives the seven-day wait for a direct `aoirint/skills`
+  commit, record the exact SHA and exception in the pull request. Review and
+  enforce cooldown for its dependencies independently.
 
-## Markdown Checks
+## Project rules
 
-Use pnpm 11 or newer. Keep the exact package pin and all fail-closed cooldown
-settings when reproducing the Markdown check locally:
-
-```shell
-pnpm \
-  --config.minimumReleaseAge=10080 \
-  --config.minimumReleaseAgeStrict=true \
-  --config.minimumReleaseAgeIgnoreMissingTime=false \
-  --config.minimumReleaseAgeExclude= \
-  dlx markdownlint-cli2@0.22.0 \
-  --config .markdownlint-cli2.yaml \
-  '**/*.md'
-```
-
-Add `--fix` after the package version to apply supported automatic fixes, then
-run the normal command again. Some rules, including prose line length, still
-require a meaning-preserving manual edit.
-
-## Pull Request Merges
-
-- Merge pull requests with squash merge.
-- Before confirming the merge, set the squash commit title to
-  `<pull request title> (#<number>)`, including the pull request number as in
-  GitHub's default squash-merge title.
-
-## Project Directory Structure
-
-- `RemoteVoiceSplit/Plugin.cs` is the BepInEx entry point. Keep startup
-  limited to logger setup and integration lifecycle wiring.
-- `RemoteVoiceSplit/Core/` owns framework-independent buffering, mixing,
-  protocol, capture, and process-ancestry behavior.
-- `RemoteVoiceSplit/Interop/Game/` owns reflection-based game integration.
-  Keep base-game assemblies out of build dependencies.
-- `RemoteVoiceSplit/Interop/ProcessAudio/` owns shell launch, process-tree, and
-  named-pipe client boundaries.
-- `RemoteVoiceSplit.AudioHost/Interop/WindowsAudio/` owns Core Audio and WASAPI
-  resources in the OBS-capturable helper process.
-- `RemoteVoiceSplit.Tests/` is the deterministic console test and
-  package-contract harness.
-- `RemoteVoiceSplit.slnx` is the solution entry point.
-- `docs/` contains developer documentation.
-    - `domain/` contains base-game, platform, dependency, and automation facts
-      without product-design decisions.
-    - `architecture/` contains product models, workflows, responsibilities,
-      and design decisions; it links to the domain knowledge it uses.
-    - `operations/` contains reproducible development and release procedures.
-- `assets/` contains the Thunderstore-compatible package manifest, README,
-  changelog, editable icon source, and rendered icon. Stable builds publish the
-  same validated archive to GitHub Releases and Thunderstore.
-
-## Local Prerelease Builds
-
-When building a prerelease DLL for local installation or runtime validation,
-pass a BepInEx-compatible plugin metadata version:
-
-```powershell
-dotnet build RemoteVoiceSplit.slnx -c Release -p:BepInExPluginVersion=0.0.0
-```
-
-BepInEx 5 validates plugin metadata as `System.Version` and rejects SemVer
-prerelease suffixes. Keep the project `Version` as the release identity; do not
-add a persistent `BepInExPluginVersion` override to the project file.
-
-## Documentation Skill
-
-Use `.agents/skills/domain-architecture-docs-workflow/` when creating,
-restructuring, maintaining, or reviewing developer documentation. Use
-`.agents/skills/prose-quality-check/` when refining explanatory wording after
-the document owner and technical evidence are established.
-
-## Documentation Boundaries
-
-Add base-game or reusable technical knowledge to `docs/domain/`. Add a new
-domain document when an architecture document needs knowledge not already
-documented there. Add product-specific models, logic, workflows, and design
-decisions to `docs/architecture/`; do not duplicate domain knowledge there.
+- Keep `RemoteVoiceSplit/Plugin.cs` limited to logger setup and integration
+  lifecycle wiring. Keep base-game assemblies out of build dependencies.
+- See [source layout](docs/architecture/source-layout.md) for ownership and
+  [development operations](docs/operations/development.md) for restore, lint,
+  tests, and local prerelease builds.
+- Use `.agents/skills/domain-architecture-docs-workflow/` for documentation
+  structure and `.agents/skills/prose-quality-check/` for wording.
+- Squash merges use `<pull request title> (#<number>)`.
